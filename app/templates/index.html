@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NyayaPredict | Case Timeline Advisory</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v34M14 42h20M8 13h32M8 13 2 27h12L8 13Zm32 0-6 14h12L40 13Z"/></svg>
+      <div><h1>NyayaPredict</h1><p>Case Timeline Advisory Desk</p></div>
+      <button type="button" class="ghost" id="sample">Load a sample case</button>
+    </div>
+  </header>
+  <div class="notice"><div class="wrap">Educational tool trained on synthetic data. It is not legal advice and does not predict who will win. Please consult an advocate about your case.</div></div>
+
+  <main class="wrap">
+    <section class="panel intake">
+      <ol class="steps">
+        <li><button type="button" data-step="0"><i>1</i>The matter</button></li>
+        <li><button type="button" data-step="1"><i>2</i>Proceedings</button></li>
+        <li><button type="button" data-step="2"><i>3</i>The court</button></li>
+      </ol>
+      <form id="form" novalidate>
+        <div class="page">
+          <h2>What kind of matter is it?</h2>
+          <div id="types" class="types" role="radiogroup" aria-label="Case type"></div>
+          <input type="hidden" name="case_type">
+          <h3>Which stage is it at?</h3>
+          <div id="stages" class="chips" role="radiogroup" aria-label="Current stage"></div>
+          <input type="hidden" name="current_stage">
+          <h3>How complex is it?</h3>
+          <div id="complexity" class="chips" role="radiogroup" aria-label="Complexity"></div>
+          <input type="hidden" name="case_complexity">
+        </div>
+        <div class="page">
+          <h2>How have the proceedings gone?</h2>
+          <div id="sliders"></div>
+          <label class="field">Reason for the last adjournment<select name="last_adjournment_reason"></select></label>
+        </div>
+        <div class="page">
+          <h2>Where is it being heard?</h2>
+          <div class="grid">
+            <label class="field">State<select name="state"></select></label>
+            <label class="field">District<select name="district"></select></label>
+            <label class="field">Pending cases in court<input type="number" min="0" name="court_pending_load"></label>
+            <label class="field">Monthly disposal rate<input type="number" min="0" step="0.01" name="monthly_court_disposal_rate"></label>
+            <label class="field">Assessment date<input type="date" name="as_of"></label>
+          </div>
+          <p class="muted">Court figures are pre-filled with the district median. Change them if you know better.</p>
+        </div>
+        <p id="error" class="error" role="alert"></p>
+        <div class="nav">
+          <button type="button" class="ghost dark" id="back">Back</button>
+          <button type="submit" id="next">Continue</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="report" aria-live="polite">
+      <div class="panel empty"><h2>Your case assessment</h2><p class="muted">Complete the three steps to see the expected timeline, the chance of disposal and points to discuss with your advocate.</p></div>
+    </section>
+  </main>
+  <div id="tip" class="tip" hidden></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

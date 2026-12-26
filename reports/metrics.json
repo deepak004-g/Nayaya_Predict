@@ -1,0 +1,50 @@
+{
+  "validation": {
+    "cases": 17121,
+    "within_180_days": {
+      "cases_evaluated": 17121,
+      "auc": 0.879,
+      "brier": 0.095,
+      "brier_baseline_case_type": 0.132,
+      "mean_predicted": 0.161,
+      "actual_rate": 0.16
+    },
+    "within_365_days": {
+      "cases_evaluated": 17121,
+      "auc": 0.862,
+      "brier": 0.138,
+      "brier_baseline_case_type": 0.207,
+      "mean_predicted": 0.319,
+      "actual_rate": 0.318
+    },
+    "median_abs_error_days_disposed_only": 159.9
+  },
+  "test": {
+    "cases": 16796,
+    "within_180_days": {
+      "cases_evaluated": 16796,
+      "auc": 0.876,
+      "brier": 0.095,
+      "brier_baseline_case_type": 0.132,
+      "mean_predicted": 0.163,
+      "actual_rate": 0.16
+    },
+    "within_365_days": {
+      "cases_evaluated": 16796,
+      "auc": 0.863,
+      "brier": 0.137,
+      "brier_baseline_case_type": 0.208,
+      "mean_predicted": 0.322,
+      "actual_rate": 0.319
+    },
+    "within_730_days": {
+      "cases_evaluated": 16796,
+      "auc": 0.849,
+      "brier": 0.157,
+      "brier_baseline_case_type": 0.234,
+      "mean_predicted": 0.566,
+      "actual_rate": 0.561
+    },
+    "median_abs_error_days_disposed_only": 182.2
+  }
+}
